@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culticlair — le carnet de ferme qui tient dans la poche</title>
 <meta name="description" content="Culticlair : ta ferme sur la carte, tes travaux notés en quelques gestes, les produits phyto autorisés, le registre prêt pour le contrôle. Pensé pour le champ, même sans réseau.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="images/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="polices/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Nunito, hébergée sur le site (licence SIL OFL 1.1 : polices/OFL-Nunito.txt) */
+  @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap;
+    src: url(polices/nunito-latin.woff2) format('woff2'); }
   :root {
     --ciel: #EEF7FF; --nuit: #17324D; --doux: #4A6178; --vert: #2F8F3A; --vert-fonce: #1F6E2A;
     --vert-clair: #E3F5DA; --blanc: #FFFFFF; --trait: #D6E4F0; --vert-nuit: #17591F;
