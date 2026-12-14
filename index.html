@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culticlair — le carnet de ferme qui tient dans la poche</title>
 <meta name="description" content="Culticlair : ta ferme sur la carte, tes travaux notés en quelques gestes, les produits phyto autorisés, le registre prêt pour le contrôle. Pensé pour le champ, même sans réseau.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +14,13 @@
 <style>
   :root {
     --ciel: #EEF7FF; --nuit: #17324D; --doux: #4A6178; --vert: #2F8F3A; --vert-fonce: #1F6E2A;
-    --vert-clair: #E3F5DA; --blanc: #FFFFFF; --trait: #D6E4F0; --ombre: 0 10px 30px rgba(23, 50, 77, .10);
+    --vert-clair: #E3F5DA; --blanc: #FFFFFF; --trait: #D6E4F0; --vert-nuit: #17591F;
+    --violet: #3F2A85; --violet-doux: #EEE8FB;
+    --ombre-carte: 0 6px 18px rgba(23, 50, 77, .08); --ombre-forte: 0 10px 28px rgba(23, 50, 77, .12);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--ciel); color: var(--nuit);
     font: 18px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   img { max-width: 100%; display: block; }
@@ -23,8 +28,8 @@
   .page { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
   /* Haut de page */
-  header.haut { position: sticky; top: 0; z-index: 10; background: rgba(238, 247, 255, .92);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--trait); }
+  header.haut { position: sticky; top: 0; z-index: 10; background: var(--ciel);
+    border-bottom: 1px solid var(--trait); }
   header.haut .page { display: flex; align-items: center; gap: 16px; height: 68px; }
   .marque { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px;
     color: var(--nuit); text-decoration: none; }
@@ -37,66 +42,71 @@
 
   /* Bandeau dessiné */
   .bandeau { position: relative; margin: 24px 0 0; border-radius: 32px; overflow: hidden;
-    box-shadow: var(--ombre); }
+    box-shadow: var(--ombre-forte); }
   .bandeau img { width: 100%; height: 500px; object-fit: cover; object-position: left 45%; }
   .bandeau .texte { position: absolute; right: 24px; bottom: 24px; left: auto; width: min(560px, 52%);
     background: rgba(255, 255, 255, .93); border-radius: 28px; padding: 26px 28px; }
-  h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; margin: 0 0 10px; font-weight: 900; }
+  h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; margin: 0 0 10px; font-weight: 900;
+    text-wrap: balance; }
   .bandeau p { margin: 0 0 16px; font-size: 19px; color: var(--doux); }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .bandeau img { height: 260px; }
     .bandeau .texte { position: static; border-radius: 0; width: auto; }
   }
   .boutons { display: flex; gap: 10px; flex-wrap: wrap; }
   .bouton { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
-    font-weight: 800; text-decoration: none; font-size: 17px; }
-  .bouton.plein { background: var(--vert); color: var(--blanc); }
-  .bouton.plein:hover { background: var(--vert-fonce); }
+    font-weight: 800; text-decoration: none; font-size: 17px; transition: background-color 150ms ease-out; }
+  .bouton.plein { background: var(--vert-fonce); color: var(--blanc); }
+  .bouton.plein:hover { background: var(--vert-nuit); }
   .bouton.contour { border: 2px solid var(--nuit); color: var(--nuit); }
+  .bouton.contour:hover { background: var(--vert-clair); }
   .pastille { display: inline-block; background: var(--vert-clair); color: var(--vert-fonce); font-weight: 800;
     font-size: 14px; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
 
   /* Points forts */
   .forts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 32px 0; }
-  .fort { background: var(--blanc); border-radius: 24px; padding: 22px; box-shadow: var(--ombre); }
+  .fort { background: var(--blanc); border-radius: 24px; padding: 22px; box-shadow: var(--ombre-carte); }
   .fort b { display: block; font-size: 19px; margin-bottom: 4px; }
-  .fort span { color: var(--doux); font-size: 16px; }
-  .fort .icone { font-size: 28px; line-height: 1; margin-bottom: 10px; }
+  .fort span { color: var(--doux); font-size: 16px; text-wrap: pretty; }
+  /* Icônes au trait de l'appli (app/lib/ui/icones.dart, grille 24 × 24). */
+  .fort .icone { display: block; width: 28px; height: 28px; margin-bottom: 10px; fill: none; stroke: var(--vert);
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* Sections */
   section.partie { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
-    margin: 72px 0; scroll-margin-top: 90px; }
+    margin: 72px 0; }
   section.partie.inverse { grid-template-columns: .9fr 1.1fr; }
   section.partie.inverse .ecrans { order: -1; }
   @media (max-width: 860px) {
     section.partie, section.partie.inverse { grid-template-columns: 1fr; gap: 24px; }
     section.partie.inverse .ecrans { order: 0; }
   }
-  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; font-weight: 900; }
-  .partie p.intro { font-size: 19px; color: var(--doux); margin: 0 0 18px; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; font-weight: 900;
+    text-wrap: balance; }
+  .partie p.intro { font-size: 19px; color: var(--doux); margin: 0 0 18px; text-wrap: pretty; }
+  /* Dans les sections, le repère reste en texte vert, sans pilule (la pilule est gardée pour le bandeau). */
+  .partie .pastille { background: none; padding: 0; }
   ul.liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  ul.liste li { background: var(--blanc); border-radius: 18px; padding: 12px 16px 12px 46px; position: relative;
-    font-size: 17px; }
-  ul.liste li::before { content: "✓"; position: absolute; left: 16px; top: 11px; color: var(--vert);
-    font-weight: 900; }
+  ul.liste li { background: var(--blanc); border-radius: 18px; padding: 12px 16px; font-size: 17px; }
   ul.liste li b { display: block; }
-  ul.liste li span { color: var(--doux); }
+  ul.liste li span { color: var(--doux); text-wrap: pretty; }
   .ecrans { display: flex; gap: 16px; justify-content: center; }
   .telephone { background: var(--nuit); padding: 10px; border-radius: 40px; box-shadow: 0 18px 40px rgba(23, 50, 77, .22);
     width: min(260px, 46%); flex: none; }
   .telephone img { border-radius: 30px; width: 100%; height: auto; }
   .ecrans.un .telephone { width: min(290px, 80%); }
   .ecrans .telephone:nth-child(2) { margin-top: 48px; }
-  .vignette-dessin { border-radius: 24px; overflow: hidden; margin-bottom: 18px; box-shadow: var(--ombre); }
-  .vignette-dessin img { width: 100%; height: 150px; object-fit: cover; }
+  .vignette-dessin { border-radius: 24px; overflow: hidden; margin-bottom: 18px; }
+  .vignette-dessin img { width: 100%; height: 150px; object-fit: cover; border-radius: 24px;
+    outline: 1px solid rgba(0, 0, 0, .08); outline-offset: -1px; }
 
   /* Encadrés */
-  .encadre { background: var(--blanc); border-radius: 28px; padding: 32px; box-shadow: var(--ombre); margin: 72px 0; }
-  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+  .encadre { background: var(--blanc); border-radius: 28px; padding: 32px; box-shadow: var(--ombre-carte); margin: 72px 0; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 18px; }
   .case { background: var(--ciel); border-radius: 20px; padding: 18px; }
   .case b { display: block; margin-bottom: 4px; }
   .case span { color: var(--doux); font-size: 16px; }
-  .bientot { background: #F1EBFF; color: #4B2E83; font-weight: 800; font-size: 13px; padding: 2px 10px;
+  .case .bientot { background: var(--violet-doux); color: var(--violet); font-weight: 800; font-size: 13px; padding: 2px 10px;
     border-radius: 999px; margin-left: 6px; vertical-align: middle; }
   .avertissement { border-left: 6px solid var(--vert); }
 
@@ -106,7 +116,7 @@
   ol.etapes li { counter-increment: n; background: var(--ciel); border-radius: 20px; padding: 18px 18px 18px 64px;
     position: relative; }
   ol.etapes li::before { content: counter(n); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px;
-    border-radius: 50%; background: var(--vert); color: var(--blanc); font-weight: 900; display: grid;
+    border-radius: 50%; background: var(--vert-fonce); color: var(--blanc); font-weight: 900; display: grid;
     place-items: center; }
 
   footer { border-top: 1px solid var(--trait); margin-top: 80px; padding: 32px 0 48px; color: var(--doux);
@@ -114,10 +124,16 @@
   footer h3 { color: var(--nuit); font-size: 18px; margin: 0 0 8px; }
   footer .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   footer p { margin: 0 0 6px; }
-  :focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; border-radius: 8px; }
+  :focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+  .bouton:focus-visible { outline-color: var(--nuit); }
+  main:focus { outline: none; }
+  .evitement { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--blanc); color: var(--nuit);
+    padding: 10px 16px; border-radius: 12px; font-weight: 800; }
+  .evitement:focus { top: 12px; }
 </style>
 </head>
 <body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
 
 <header class="haut">
   <div class="page">
@@ -132,7 +148,7 @@
   </div>
 </header>
 
-<main class="page">
+<main class="page" id="contenu" tabindex="-1">
 
   <div class="bandeau">
     <img src="images/entete-ferme.jpg" alt="Dessin d'une ferme : une grange rouge, deux serres, un tracteur et des champs">
@@ -142,20 +158,20 @@
       <p>Tes parcelles sur la carte, tes travaux notés en trois gestes, les produits phyto autorisés et ton registre
         prêt pour le contrôle. Pensé pour le champ&nbsp;: gros boutons, mots simples, et ça marche sans réseau.</p>
       <div class="boutons">
-        <a class="bouton plein" href="#aujourdhui">Découvrir l'appli</a>
+        <a class="bouton plein" href="#aujourdhui">Voir les écrans</a>
         <a class="bouton contour" href="#disponible">Quand pourrai-je l'avoir&nbsp;?</a>
       </div>
     </div>
   </div>
 
   <div class="forts">
-    <div class="fort"><div class="icone" aria-hidden="true">📵</div><b>Sans réseau</b>
+    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><b>Sans réseau</b>
       <span>Tout est gardé sur le téléphone. Tu notes au fond du champ, même sans une barre.</span></div>
-    <div class="fort"><div class="icone" aria-hidden="true">✍️</div><b>Noté en trois gestes</b>
+    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><b>Noté en trois gestes</b>
       <span>Le travail, le lieu, c'est fini. La date et l'heure se remplissent seules.</span></div>
-    <div class="fort"><div class="icone" aria-hidden="true">🌿</div><b>Les produits autorisés</b>
+    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15z"/><path d="M5 19 13 11"/></svg><b>Les produits autorisés</b>
       <span>Les données officielles E-Phy de l'Anses, mises à jour chaque semaine.</span></div>
-    <div class="fort"><div class="icone" aria-hidden="true">📋</div><b>Registre prêt</b>
+    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Registre prêt</b>
       <span>Ton registre phyto se remplit tout seul quand tu notes un traitement.</span></div>
   </div>
 
@@ -165,7 +181,7 @@
       <h2>Ta journée d'un coup d'œil.</h2>
       <p class="intro">En ouvrant l'appli, tu vois ce qui compte aujourd'hui, et le gros bouton vert pour noter un
         travail.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>La météo de ta ferme</b><span>À la position de ta ferme, avec les heures bonnes pour traiter et les
           créneaux des jours qui viennent.</span></li>
         <li><b>Premiers pas</b><span>Quatre choses à essayer pour bien démarrer : ajouter ton îlot, noter un travail,
@@ -183,7 +199,7 @@
       <span class="pastille">Ma ferme</span>
       <h2>Ta ferme, telle qu'elle est sur le terrain.</h2>
       <p class="intro">Tes îlots, tes parcelles, tes serres et leurs chapelles, rangés comme chez toi.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>Sur la carte IGN</b><span>Photo aérienne et plan IGN, ta position, et les îlots PAC repris pour ne
           pas tout redessiner.</span></li>
         <li><b>Trois façons de voir</b><span>En liste, en schéma ou sur la carte.</span></li>
@@ -205,7 +221,7 @@
       <h2>Noter un travail, sans y passer la soirée.</h2>
       <p class="intro">Traitement, semis, fertilisation, observation… Tu choisis, tu touches le lieu, c'est
         noté.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>« Je traite maintenant » ou « Je note après coup »</b><span>Le chrono tourne pendant que tu traites,
           ou tu remets la bonne date.</span></li>
         <li><b>Des photos avec le travail</b><span>Pour garder une trace de ce que tu as vu ou fait.</span></li>
@@ -225,7 +241,7 @@
       <h2>Quel produit ai-je le droit d'utiliser&nbsp;?</h2>
       <p class="intro">Tu choisis ta culture, puis ce que tu vois sur la parcelle. Culticlair te montre les
         produits autorisés, avec leur dose.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>Par culture et par problème</b><span>Ou en cherchant directement un produit, une maladie ou un
           n° AMM.</span></li>
         <li><b>Des filtres utiles</b><span>Bio, biocontrôle, délai avant récolte, zone non traitée.</span></li>
@@ -247,7 +263,7 @@
       <h2>Une tache, un insecte&nbsp;? Prends-le en photo.</h2>
       <p class="intro">L'appli te guide pour faire des photos nettes, puis les range avec une observation dans tes
         travaux. Tu pourras les montrer à ton conseiller.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>Une seule photo suffit</b><span>Trois cases pour t'aider, aucune n'est obligatoire.</span></li>
         <li><b>Rien n'est envoyé</b><span>Les photos restent sur ton téléphone, avec le travail.</span></li>
       </ul>
@@ -262,7 +278,7 @@
       <span class="pastille">Registre et sauvegarde</span>
       <h2>Le jour du contrôle, tout est prêt.</h2>
       <p class="intro">Tout ce que tu notes se retrouve au bon endroit, et tes données restent à toi.</p>
-      <ul class="liste">
+      <ul class="liste" role="list">
         <li><b>Mon registre phyto</b><span>Rempli à partir de tes traitements. L'appli te dit ce qu'il manque.</span></li>
         <li><b>Envoyer à mon conseiller</b><span>Il reçoit un fichier, sans avoir besoin de l'appli.</span></li>
         <li><b>Sauvegarde</b><span>Une copie de ta ferme, pour ne rien perdre si tu changes de téléphone.</span></li>
@@ -291,7 +307,7 @@
     <h2>Démarrer en quatre étapes</h2>
     <p class="intro" style="color:var(--doux);margin:0">Au premier lancement, l'appli te pose quelques questions
       simples.</p>
-    <ol class="etapes">
+    <ol class="etapes" role="list">
       <li><b>Bienvenue</b><br>Rien à créer, pas de compte à ouvrir.</li>
       <li><b>Ta ferme</b><br>Son nom et sa position.</li>
       <li><b>Ce que tu cultives</b><br>Grandes cultures, vigne, maraîchage, arbo…</li>
