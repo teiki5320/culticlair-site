@@ -96,6 +96,10 @@
     width: min(260px, 46%); flex: none; }
   .telephone img { border-radius: 30px; width: 100%; height: auto; }
   .ecrans.un .telephone { width: min(290px, 80%); }
+  .ordinateur { width: min(560px, 100%); background: var(--nuit); padding: 10px 10px 18px; border-radius: 18px; box-shadow: 0 18px 40px rgba(23, 50, 77, .22); }
+  .ordinateur img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  header.haut .bouton { padding: 9px 18px; }
+  @media (max-width: 760px) { header.haut .bouton { margin-left: auto; } }
   .ecrans .telephone:nth-child(2) { margin-top: 48px; }
   .vignette-dessin { border-radius: 24px; overflow: hidden; margin-bottom: 18px; }
   .vignette-dessin img { width: 100%; height: 150px; object-fit: cover; border-radius: 24px;
@@ -145,7 +149,10 @@
       <a href="#travaux">Travaux</a>
       <a href="#phyto">Phyto</a>
       <a href="#plus">Registre</a>
+      <a href="#aides">Aides</a>
+      <a href="#ordinateur">Ordinateur</a>
     </nav>
+    <a class="bouton plein" href="app/">Se connecter</a>
   </div>
 </header>
 
@@ -274,6 +281,20 @@
     </div>
   </section>
 
+  <div class="encadre" id="aides">
+    <h2>Mes aides et mes droits</h2>
+    <p class="intro" style="color:var(--doux);margin:0">Avec le numéro SIRET de ta ferme, Culticlair te montre les
+      aides qui peuvent te concerner, et ce à quoi tu as peut-être droit.</p>
+    <div class="grille">
+      <div class="case"><b>Tes droits possibles</b><span>Selon ta ferme&nbsp;: bio, jeune agriculteur, région… avec
+        la page officielle pour vérifier.</span></div>
+      <div class="case"><b>Les aides pour ta ferme</b><span>Les appels ouverts, avec leur date limite. Tu gardes
+        celles qui t'intéressent, tu ranges les autres.</span></div>
+      <div class="case"><b>Les dates qui approchent</b><span>Une carte sur Aujourd'hui quand une date limite arrive
+        pour une aide que tu as gardée.</span></div>
+    </div>
+  </div>
+
   <section class="partie inverse" id="plus">
     <div>
       <span class="pastille">Registre et sauvegarde</span>
@@ -288,6 +309,27 @@
     </div>
     <div class="ecrans un">
       <div class="telephone"><img src="images/plus.jpg" alt="Écran Plus : Gérer ma ferme, Mon équipe, Mon registre phyto, Sauvegarde, Tout exporter" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="partie" id="ordinateur">
+    <div>
+      <span class="pastille">Sur ton ordinateur aussi</span>
+      <h2>La même ferme, sur grand écran.</h2>
+      <p class="intro">Culticlair s'ouvre aussi dans un navigateur, sur ton ordinateur. Tu te connectes avec ton
+        adresse mail et tu retrouves la même ferme que sur ton téléphone.</p>
+      <ul class="liste" role="list">
+        <li><b>Tout comme dans l'appli</b><span>Aujourd'hui, Ma ferme, Travaux, Phyto, le registre et tes aides, avec
+          le menu à gauche.</span></li>
+        <li><b>Pratique au bureau</b><span>Sortir le registre, préparer une sauvegarde ou chercher un produit sur un
+          grand écran.</span></li>
+        <li><b>Ta ferme en ligne</b><span>Pour s'ouvrir sur l'ordinateur, la ferme est gardée sur un serveur en
+          Europe. Il faut du réseau pour enregistrer.</span></li>
+      </ul>
+      <div class="boutons"><a class="bouton plein" href="app/">Se connecter</a></div>
+    </div>
+    <div class="ecrans un">
+      <div class="ordinateur"><img src="images/site-aujourdhui.jpg" alt="Culticlair dans un navigateur : le menu à gauche, l'écran Aujourd'hui avec la météo et les Premiers pas, pour une ferme d'exemple" loading="lazy"></div>
     </div>
   </section>
 
@@ -318,7 +360,9 @@
 
   <div class="encadre avertissement" id="disponible">
     <h2>Où en est Culticlair&nbsp;?</h2>
-    <p>L'appli est en test sur iPhone. Elle arrivera bientôt sur l'App Store.</p>
+    <p>L'appli est en test sur iPhone. Elle arrivera bientôt sur l'App Store. Sur ton ordinateur, Culticlair
+      s'ouvre déjà dans le navigateur.</p>
+    <div class="boutons" style="margin-bottom:16px"><a class="bouton plein" href="app/">Se connecter</a></div>
     <p style="color:var(--doux);margin-bottom:0">Culticlair est un outil d'information&nbsp;: il ne fournit pas de
       conseil phytosanitaire, qui est une activité réglementée. Les informations sur les produits viennent des
       données ouvertes E-Phy de l'Anses&nbsp;; l'étiquette du produit et la décision d'autorisation font foi.</p>
@@ -330,7 +374,8 @@
   <div class="page colonnes">
     <div>
       <h3>Culticlair</h3>
-      <p>Aucune publicité, aucun cookie de suivi. Ce que tu notes reste sur ton téléphone.</p>
+      <p>Aucune publicité, aucun cookie de suivi. Ce que tu notes reste sur ton téléphone, sauf si tu ouvres ta
+        ferme sur l'ordinateur ou avec une équipe&nbsp;: elle est alors gardée sur un serveur en Europe.</p>
       <p>Données phyto&nbsp;: <a href="https://ephy.anses.fr/">E-Phy, Anses</a>. Cartes&nbsp;: IGN – Géoplateforme.
         Météo&nbsp;: Open-Meteo.</p>
     </div>
