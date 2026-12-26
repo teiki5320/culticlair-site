@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://culticlair.com/sitemap.xml
