@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culticlair — le carnet de ferme qui tient dans la poche</title>
-<meta name="description" content="Culticlair : ta ferme sur la carte, tes travaux notés en quelques gestes, les produits phyto autorisés, le registre prêt pour le contrôle. Pensé pour le champ, même sans réseau.">
+<title>Culticlair — ton registre phyto 2027 et le carnet de ta ferme</title>
+<meta name="description" content="Culticlair : ton registre phyto au format électronique demandé à partir de 2027, rempli quand tu notes un traitement. Et ta ferme sur la carte, tes travaux, les produits autorisés.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="images/logo.png">
@@ -144,11 +144,11 @@
   <div class="page">
     <a class="marque" href="#"><img src="images/logo.png" alt="">Culticlair</a>
     <nav class="menu" aria-label="Rubriques">
+      <a href="#registre-2027">Registre 2027</a>
       <a href="#aujourdhui">Aujourd'hui</a>
       <a href="#ferme">Ma ferme</a>
       <a href="#travaux">Travaux</a>
       <a href="#phyto">Phyto</a>
-      <a href="#plus">Registre</a>
       <a href="#aides">Aides</a>
       <a href="#ordinateur">Ordinateur</a>
     </nav>
@@ -161,16 +161,41 @@
   <div class="bandeau">
     <img src="images/entete-ferme.jpg" alt="Dessin d'une ferme : une grange rouge, deux serres, un tracteur et des champs">
     <div class="texte">
-      <span class="pastille">Appli pour iPhone · en test</span>
-      <h1>Le carnet de ta ferme, dans ta poche.</h1>
-      <p>Tes parcelles sur la carte, tes travaux notés en trois gestes, les produits phyto autorisés et ton registre
-        prêt pour le contrôle. Pensé pour le champ&nbsp;: gros boutons, mots simples, et ça marche sans réseau.</p>
+      <span class="pastille">À partir du 1er janvier 2027</span>
+      <h1>Ton registre phyto passe à l'électronique.</h1>
+      <p>Avec Culticlair, il se remplit quand tu notes un traitement, et tu vois ce qu'il manque. Tes parcelles, tes
+        travaux et les produits autorisés sont dans le même carnet.</p>
       <div class="boutons">
-        <a class="bouton plein" href="#aujourdhui">Voir les écrans</a>
+        <a class="bouton plein" href="#registre-2027">Voir le registre 2027</a>
         <a class="bouton contour" href="#disponible">Quand pourrai-je l'avoir&nbsp;?</a>
       </div>
     </div>
   </div>
+
+  <section class="partie inverse" id="registre-2027">
+    <div>
+      <span class="pastille">Registre 2027</span>
+      <h2>Ce qui change, et ce que Culticlair fait pour toi.</h2>
+      <p class="intro">Ton registre doit pouvoir sortir dans un fichier qu'un ordinateur sait lire&nbsp;: CSV, JSON ou
+        XML. Un PDF seul ne suffit pas.</p>
+      <ul class="liste" role="list">
+        <li><b>Noté une fois, rangé au bon endroit</b><span>Au champ, en serre, sur tes semences ou tes plants, ou au
+          semis de semences déjà traitées&nbsp;: les quatre cas de la notice du ministère.
+          Tes semences traitées se notent pour l'instant sur l'ordinateur.</span></li>
+        <li><b>Ce qu'il manque est écrit</b><span>Une dose, une heure, un numéro de lot&nbsp;: tu touches
+          «&nbsp;Compléter&nbsp;» et tu l'ajoutes.</span></li>
+        <li><b>Tes fichiers, quand tu veux</b><span>CSV et JSON pour l'ordinateur, PDF pour lire ou imprimer.</span></li>
+        <li><b>Du temps pour t'y mettre</b><span>Un traitement se note toujours sans attendre. S'il est fait entre le
+          1er&nbsp;janvier 2027 et le 1er&nbsp;janvier 2030, tu peux le passer au format électronique jusqu'au 31 janvier de
+          l'année suivante. Après, ce sera 30 jours.</span></li>
+      </ul>
+      <p style="color:var(--doux);font-size:16px">Source&nbsp;: <a href="https://agriculture.gouv.fr/le-registre-dutilisation-des-produits-phytopharmaceutiques-au-format-electronique">ministère
+        de l'Agriculture, le registre au format électronique</a>, page lue le 26 décembre 2026.</p>
+    </div>
+    <div class="ecrans un">
+      <div class="ordinateur"><img src="images/registre-2027.jpg" width="1280" height="860" alt="Mon registre phyto dans Culticlair, pour une ferme d'exemple : le nombre de lignes, les quatre cas de la notice et les manques à compléter"></div>
+    </div>
+  </section>
 
   <div class="forts">
     <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><b>Sans réseau</b>
