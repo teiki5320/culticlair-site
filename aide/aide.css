@@ -1,51 +1,59 @@
-/* Pages d'aide : mêmes couleurs que l'accueil en clair, celles du mode sombre de l'appli en sombre. */
-@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap;
-  src: url(../polices/nunito-latin.woff2) format('woff2'); }
+/* Pages d'aide : les couleurs et la police de l'appli (web/src/theme/couleurs.ts), en clair et en sombre. */
 :root { color-scheme: light dark;
-  --fond: #EEF7FF; --encre: #17324D; --doux: #4A6178; --lien: #1F6E2A; --accent: #2F8F3A;
-  --carte: #FFFFFF; --trait: #D6E4F0; }
+  --fond: #F7EED9; --encre: #12293A; --doux: #565C50; --lien: #3F6B22; --accent: #3F6B22;
+  --carte: #FFFAEE; --trait: #E6D9B8; --ciel: #6FB7EA; --paysage: url(../images/paysage-jour.jpg); }
 @media (prefers-color-scheme: dark) {
-  :root { --fond: #0B1724; --encre: #EAF2FA; --doux: #A9BCD0; --lien: #9BE08A; --accent: #7BCF6E;
-    --carte: #13243A; --trait: #29425F; }
+  :root { --fond: #0B1F2E; --encre: #EEF4F2; --doux: #A9BCC0; --lien: #B4D488; --accent: #B4D488;
+    --carte: #14303E; --trait: #28495A; --ciel: #061522; --paysage: url(../images/paysage-nuit.jpg); }
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 84px; }
+html { scroll-padding-top: 84px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { margin: 0; background: var(--fond); color: var(--encre); overflow-wrap: break-word;
-  font: 18px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
 a { color: var(--lien); }
 .page { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-header.haut { position: sticky; top: 0; z-index: 10; background: var(--fond); border-bottom: 1px solid var(--trait); }
+header.haut { position: sticky; top: 0; z-index: 10; background: var(--carte); border-bottom: 1px solid var(--trait); }
 header.haut .page { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; max-width: 1120px; }
-.marque { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; color: var(--encre); text-decoration: none; }
+.marque { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--encre); text-decoration: none; min-height: 44px; }
 .marque img { border-radius: 12px; }
 .vers-aide { font-weight: 800; padding: 10px 0; }
-h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.12; margin: 36px 0 8px; font-weight: 900; text-wrap: balance; }
-h2 { font-size: 23px; line-height: 1.25; margin: 0 0 10px; font-weight: 900; text-wrap: balance; }
-.chapeau { font-size: 19px; color: var(--doux); margin: 0 0 24px; }
-.sommaire ul { list-style: none; margin: 0 0 28px; padding: 0; }
-.sommaire a { display: block; padding: 9px 0; font-weight: 700; border-bottom: 1px solid var(--trait); }
-section { background: var(--carte); border: 1px solid var(--trait); border-radius: 22px; padding: 22px; margin: 0 0 16px; }
+/* Le titre dans le ciel, comme dans l'appli ; le bas du paysage se fond dans la page. */
+.ciel { position: relative; background: var(--ciel) var(--paysage) 70% 100% / max(100%, 900px) auto no-repeat; margin-bottom: 20px; }
+.ciel::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--ciel), transparent 60px), linear-gradient(transparent calc(100% - 70px), var(--fond)); }
+.ciel .page { position: relative; padding-top: 44px; padding-bottom: max(220px, 24.4vw); }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.06; letter-spacing: -.022em; margin: 0 0 8px; font-weight: 800; text-wrap: balance; }
+h2 { font-size: 25px; letter-spacing: -.012em; line-height: 1.25; margin: 0 0 10px; font-weight: 800; text-wrap: balance; }
+.chapeau { font-size: 20px; color: var(--doux); margin: 0 0 24px; }
+.ciel .chapeau { color: var(--encre); font-weight: 500; margin: 0; }
+.sommaire { background: var(--carte); border-radius: 24px; padding: 10px 22px; margin: 0 0 24px; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; }
+.sommaire a { display: block; padding: 9px 0; font-weight: 700; text-decoration: none; }
+.sommaire a:hover { text-decoration: underline; }
+.sommaire + section { border-top: 0; }
+/* Une page à lire : des réponses à la suite, séparées par un filet. */
+section { border-top: 1px solid var(--trait); padding: 30px 0 32px; }
 section p, section ul { margin: 0 0 10px; }
 section > :last-child { margin-bottom: 0; }
 section ul { padding-left: 22px; }
 section li { margin-bottom: 6px; }
 section li::marker { color: var(--accent); }
 .source { font-size: 15px; color: var(--doux); }
-.urgence { border: 2px solid var(--accent); border-radius: 22px; padding: 16px 22px; }
+.urgence { border: 2px solid var(--accent); border-radius: 24px; padding: 16px 22px; }
 .urgence p { margin: 0; }
-.urgence a { font-weight: 900; }
+.urgence a { font-weight: 800; display: inline-block; padding: 11px 8px; margin: -11px -8px; }
 .groupe { margin: 32px 0 14px; }
-.cartes { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
-.cartes a { display: block; height: 100%; background: var(--carte); border: 1px solid var(--trait); border-radius: 22px;
-  padding: 18px 20px; text-decoration: none; color: var(--encre); }
-.cartes a:hover { border-color: var(--accent); }
+/* Le sommaire de l'aide : une liste par groupe, comme dans l'appli. */
+.cartes { list-style: none; margin: 0 0 28px; padding: 4px 22px; background: var(--carte); border-radius: 24px; }
+.cartes li + li { border-top: 1px solid var(--trait); }
+.cartes a { display: block; padding: 13px 0; text-decoration: none; color: var(--encre); }
+.cartes a:hover b { color: var(--lien); text-decoration: underline; }
 .cartes b { display: block; font-size: 19px; line-height: 1.3; }
 .cartes span { color: var(--doux); font-size: 16px; }
 footer { border-top: 1px solid var(--trait); margin-top: 56px; padding: 24px 0 40px; color: var(--doux); font-size: 15px; }
 footer p { margin: 0 0 6px; }
+footer p:last-child a { display: inline-block; padding: 11px 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 main:focus { outline: none; }
-.evitement { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--carte); color: var(--encre);
+.evitement { position: fixed; left: 12px; top: -140px; z-index: 100; background: var(--carte); color: var(--encre);
   padding: 10px 16px; border-radius: 12px; font-weight: 800; }
 .evitement:focus { top: 12px; }

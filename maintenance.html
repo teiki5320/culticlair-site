@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culticlair arrive bientôt</title>
+<meta name="description" content="Culticlair, le carnet de ta ferme, arrive bientôt.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/app/icone.png">
+<style>
+  /* Mêmes couleurs et même police que l'accueil (index.html). */
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #F7EED9; color: #12293A;
+    font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  .page { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  main { flex: 1; padding: 32px 0 clamp(250px, 44vw, 520px);
+    background: linear-gradient(transparent calc(100% - 70px), #F7EED9 calc(100% - 2px)),
+      linear-gradient(#6FB7EA 1px, transparent 30%) 0 100% / 100% max(42.80vw, 471px) no-repeat,
+      #6FB7EA url(/images/paysage-jour.jpg) 70% 100% / max(100%, 1100px) auto no-repeat; }
+  .marque { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+  .marque img { width: 44px; height: 44px; border-radius: 12px; }
+  h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.022em; margin: clamp(36px, 7vw, 80px) 0 14px; max-width: 12em; text-wrap: balance; }
+  main p { font-size: 20px; font-weight: 500; margin: 0; max-width: 27em; }
+  footer { font-size: 15px; color: #565C50; padding: 20px 0 32px; }
+  footer p { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="page">
+    <p class="marque"><img src="/app/icone.png" alt="">Culticlair</p>
+    <h1>Culticlair arrive bientôt.</h1>
+    <p>Le carnet de ta ferme, sur ton téléphone, ton ordinateur, ou les deux.</p>
+  </div>
+</main>
+<footer>
+  <div class="page">
+    <p>Éditeur&nbsp;: ALOHASH, SAS au capital de 200&nbsp;€, nom commercial TOA CORP. Siège&nbsp;: 587 La Petite Sigonnière, 85190 Maché, France. RCS La Roche-sur-Yon 938 522 596.</p>
+    <p>Hébergement&nbsp;: Cloudflare, Inc.</p>
+  </div>
+</footer>
+</body>
+</html>

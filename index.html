@@ -8,133 +8,174 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://culticlair.com/">
-<link rel="icon" href="images/logo.png">
-<link rel="preload" href="polices/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="app/icone.png">
 <style>
-  /* Nunito, hébergée sur le site (licence SIL OFL 1.1 : polices/OFL-Nunito.txt) */
-  @font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap;
-    src: url(polices/nunito-latin.woff2) format('woff2'); }
+  /* Les couleurs et la police de l'appli (web/src/theme/couleurs.ts) : celles des paysages peints. */
   :root {
-    --ciel: #EEF7FF; --nuit: #17324D; --doux: #4A6178; --vert: #2F8F3A; --vert-fonce: #1F6E2A;
-    --vert-clair: #E3F5DA; --blanc: #FFFFFF; --trait: #D6E4F0; --vert-nuit: #17591F;
-    --violet: #3F2A85; --violet-doux: #EEE8FB;
-    --ombre-carte: 0 6px 18px rgba(23, 50, 77, .08); --ombre-forte: 0 10px 28px rgba(23, 50, 77, .12);
+    --page: #F7EED9; --carte: #FFFAEE; --encre: #12293A; --doux: #565C50; --trait: #E6D9B8;
+    --vert: #3F6B22; --vert-fonce: #31551A; --vert-clair: #E6EBC8; --ciel: #6FB7EA; --nuit: #0B1F2E;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--ciel); color: var(--nuit);
-    font: 18px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  img { max-width: 100%; display: block; }
-  a { color: var(--vert-fonce); }
-  .page { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  body { margin: 0; background: var(--page); color: var(--encre); overflow-wrap: break-word;
+    font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--vert); }
+  .page { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
-  /* Haut de page */
-  header.haut { position: sticky; top: 0; z-index: 10; background: var(--ciel);
-    border-bottom: 1px solid var(--trait); }
-  header.haut .page { display: flex; align-items: center; gap: 16px; height: 68px; }
-  .marque { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px;
-    color: var(--nuit); text-decoration: none; }
-  .marque img { width: 40px; height: 40px; border-radius: 12px; }
-  nav.menu { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-  nav.menu a { text-decoration: none; color: var(--nuit); font-weight: 700; padding: 8px 14px;
-    border-radius: 999px; font-size: 16px; }
-  nav.menu a:hover { background: var(--blanc); }
-  @media (max-width: 760px) { nav.menu { display: none; } }
+  header.haut { position: sticky; top: 0; z-index: 10; background: var(--carte); border-bottom: 1px solid var(--trait); }
+  header.haut .page { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; min-height: 68px; }
+  .marque { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -.02em;
+    color: var(--encre); text-decoration: none; min-height: 44px; }
+  .marque img { width: 40px; height: 40px; border-radius: 10px; }
+  nav.menu { margin-left: auto; display: flex; gap: 2px; }
+  nav.menu a { text-decoration: none; color: var(--encre); font-weight: 600; padding: 10px 12px; border-radius: 12px;
+    font-size: 16px; white-space: nowrap; }
+  nav.menu a:hover { background: var(--vert-clair); }
+  header.haut .bouton { padding: 10px 18px; font-size: 16px; white-space: nowrap; }
+  @media (max-width: 960px) { nav.menu { display: none; } header.haut .bouton { margin-left: auto; } }
 
-  /* Bandeau dessiné */
-  .bandeau { position: relative; margin: 24px 0 0; border-radius: 32px; overflow: hidden;
-    box-shadow: var(--ombre-forte); }
-  .bandeau img { width: 100%; height: 500px; object-fit: cover; object-position: left 45%; }
-  .bandeau .texte { position: absolute; right: 24px; bottom: 24px; left: auto; width: min(560px, 52%);
-    background: rgba(255, 255, 255, .93); border-radius: 28px; padding: 26px 28px; }
-  h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; margin: 0 0 10px; font-weight: 900;
-    text-wrap: balance; }
-  .bandeau p { margin: 0 0 16px; font-size: 19px; color: var(--doux); }
-  @media (max-width: 900px) {
-    .bandeau img { height: 260px; }
-    .bandeau .texte { position: static; border-radius: 0; width: auto; }
+  /* Le grand paysage : le titre dans le ciel, le bas se fond dans la page. */
+  .paysage { position: relative; overflow: hidden; background: var(--ciel); }
+  .paysage img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: min(100%, max(46vw, 460px));
+    object-fit: cover; object-position: 75% 100%;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .paysage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 110px;
+    background: linear-gradient(transparent, var(--page)); }
+  .paysage .page { position: relative; z-index: 1; padding-top: clamp(40px, 6vw, 84px); padding-bottom: clamp(330px, 30vw, 470px); }
+  .paysage .texte { max-width: 680px; }
+  h1, h2 { letter-spacing: -.022em; font-weight: 800; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.03; margin: 0 0 18px; }
+  .paysage p { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.45; margin: 0 0 24px; max-width: 580px; font-weight: 500; text-wrap: pretty; }
+  .boutons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 22px;
+    border-radius: 16px; font-weight: 700; text-decoration: none; font-size: 17px; line-height: 1.25; transition: background-color 150ms ease-out; }
+  .bouton.plein { background: var(--vert); color: #FFF; }
+  .bouton.plein:hover { background: var(--vert-fonce); }
+  .bouton.clair { background: var(--carte); color: var(--encre); }
+  .bouton.clair:hover { background: var(--vert-clair); }
+
+  h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; margin: 0 0 14px; }
+  .intro { font-size: 20px; line-height: 1.5; color: var(--doux); margin: 0 0 22px; text-wrap: pretty; }
+  .source { color: var(--doux); font-size: 16px; }
+  .lien { display: inline-block; padding: 9px 0; }
+
+  /* Téléphone, ordinateur, ou les deux */
+  .choix { padding: 40px 0 88px; }
+  .choix .intro { max-width: 700px; }
+  .duo { position: relative; margin: 36px 0 40px; padding-right: 13%; }
+  .duo .telephone { position: absolute; right: 0; bottom: -18px; width: 21%; padding: .6%; border-radius: clamp(14px, 3vw, 36px); }
+  .duo .telephone img { border-radius: clamp(12px, 2.6vw, 30px); }
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .trois b { display: block; font-size: 21px; letter-spacing: -.01em; margin-bottom: 4px; }
+  .trois span { color: var(--doux); }
+  @media (max-width: 760px) { .trois { grid-template-columns: 1fr; gap: 18px; } .duo .telephone { width: 26%; } }
+
+  .telephone { background: var(--encre); padding: 8px; border-radius: 44px; }
+  .telephone img { border-radius: 36px; width: 100%; }
+  .ordinateur { width: 100%; background: var(--encre); padding: 10px; border-radius: 20px; }
+  .ordinateur img { width: 100%; border-radius: 12px; }
+  @media (max-width: 480px) { .ordinateur { padding: 5px; border-radius: 13px; } .ordinateur img { border-radius: 9px; } }
+
+  /* Des lignes séparées par un filet, comme les listes de l'appli. */
+  .lignes { list-style: none; margin: 0; padding: 0; }
+  .lignes li { padding: 15px 0; border-top: 1px solid var(--trait); }
+  .lignes b { display: block; }
+  .lignes span { color: var(--doux); font-size: 17px; text-wrap: pretty; }
+
+  /* Le registre : une bande claire, le texte à lire en premier, l'écran dessous. */
+  .registre { background: var(--carte); padding: 80px 0 88px; }
+  .registre .page { display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
+  .registre .ecran { grid-column: 1 / -1; margin-top: 40px; }
+  .registre .ecran img { width: 100%; border: 1px solid var(--trait); border-radius: 20px; }
+  .registre .lignes li:first-child { border-top: 0; padding-top: 4px; }
+
+  .jour { padding: 96px 0 0; }
+  .jour .page p { max-width: 780px; margin: 0 0 12px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+  /* Les paysages, bord à bord */
+  .bande { display: grid; grid-template-columns: repeat(4, 1fr); margin: 36px 0 0; padding: 0; list-style: none; }
+  .bande img { width: 100%; }
+  .bande li { font-size: 16px; font-weight: 600; }
+  .bande p { margin: 10px 12px 0 24px; }
+  .jour .page .legende { color: var(--doux); font-size: 18px; }
+
+  /* Ma ferme : l'écran sort de la page par la droite. */
+  .terrain { padding: 104px 0 96px; overflow: hidden; }
+  .terrain .page { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; }
+  .terrain .ordinateur { width: calc(100% + max(24px, (100vw - 1160px) / 2 + 24px) + 72px); }
+
+  .carnet { padding: 0 0 104px; }
+  .travaux { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; list-style: none; margin: 30px 0 48px; padding: 0; }
+  .travaux li { text-align: center; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .travaux img { width: 100%; max-width: 104px; margin: 0 auto 10px; border-radius: 50%; }
+  .carnet .suite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; }
+
+  .phyto { background: var(--vert-fonce); color: #FFF; padding: 84px 0; }
+  .phyto .page { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center; }
+  .phyto .intro, .phyto .lignes span { color: #E6EBC8; }
+  .phyto .lignes li { border-color: rgba(255, 255, 255, .24); }
+  .ecrans { display: flex; gap: 20px; justify-content: flex-end; align-items: flex-start; }
+  .ecrans .telephone { width: min(270px, 47%); }
+  .ecrans .telephone + .telephone { margin-top: 48px; }
+
+  .photo { padding: 72px 0 88px; }
+  .photo .page { display: grid; grid-template-columns: 300px minmax(0, 620px); gap: 64px; align-items: center; }
+  .photo .extrait { width: 100%; aspect-ratio: 640 / 425; object-fit: cover; object-position: 0 34.5%; border: 1px solid var(--trait); border-radius: 24px; }
+  .photo p { margin: 0 0 14px; text-wrap: pretty; }
+
+  .aides { padding: 0 0 96px; }
+  .aides .page { display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
+  .aides .lignes { background: var(--carte); border-radius: 24px; padding: 6px 24px; }
+  .aides .lignes li:first-child { border-top: 0; }
+
+  .reste { padding: 0 0 88px; }
+  .reste .lignes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; margin-top: 24px; }
+  .reste .lignes li { display: grid; grid-template-columns: 11em 1fr; gap: 16px; }
+
+  .debut { padding: 0 0 88px; }
+  .debut p { max-width: 780px; margin: 0 0 14px; text-wrap: pretty; }
+
+  @media (max-width: 960px) {
+    .registre .page, .terrain .page, .phyto .page, .aides .page { grid-template-columns: minmax(0, 1fr); }
+    .registre, .phyto { padding: 60px 0; } .jour { padding-top: 68px; } .terrain { padding: 68px 0; }
+    .registre .lignes { margin-top: 24px; } .registre .lignes li:first-child { padding-top: 15px; border-top: 1px solid var(--trait); }
+    .terrain .page { gap: 28px; } .phyto .page { gap: 40px; }
+    .ecrans { justify-content: center; }
+    .travaux { grid-template-columns: repeat(4, 1fr); gap: 20px 12px; margin-bottom: 32px; }
+    .carnet .suite { grid-template-columns: 1fr 1fr; }
+    .carnet, .aides, .reste, .debut { padding-bottom: 68px; }
+    .reste .lignes { grid-template-columns: minmax(0, 1fr); }
   }
-  .boutons { display: flex; gap: 10px; flex-wrap: wrap; }
-  .bouton { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
-    font-weight: 800; text-decoration: none; font-size: 17px; transition: background-color 150ms ease-out; }
-  .bouton.plein { background: var(--vert-fonce); color: var(--blanc); }
-  .bouton.plein:hover { background: var(--vert-nuit); }
-  .bouton.contour { border: 2px solid var(--nuit); color: var(--nuit); }
-  .bouton.contour:hover { background: var(--vert-clair); }
-  .pastille { display: inline-block; background: var(--vert-clair); color: var(--vert-fonce); font-weight: 800;
-    font-size: 14px; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-
-  /* Points forts */
-  .forts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 32px 0; }
-  .fort { background: var(--blanc); border-radius: 24px; padding: 22px; box-shadow: var(--ombre-carte); }
-  .fort b { display: block; font-size: 19px; margin-bottom: 4px; }
-  .fort span { color: var(--doux); font-size: 16px; text-wrap: pretty; }
-  /* Icônes au trait de l'appli (app/lib/ui/icones.dart, grille 24 × 24). */
-  .fort .icone { display: block; width: 28px; height: 28px; margin-bottom: 10px; fill: none; stroke: var(--vert);
-    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* Sections */
-  section.partie { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
-    margin: 72px 0; }
-  section.partie.inverse { grid-template-columns: .9fr 1.1fr; }
-  section.partie.inverse .ecrans { order: -1; }
-  @media (max-width: 860px) {
-    section.partie, section.partie.inverse { grid-template-columns: 1fr; gap: 24px; }
-    section.partie.inverse .ecrans { order: 0; }
+  @media (max-width: 760px) {
+    .bande { grid-template-columns: 1fr 1fr; row-gap: 18px; margin-top: 36px; }
+    .carnet .suite { grid-template-columns: minmax(0, 1fr); }
+    .photo { padding: 60px 0; } .photo .page { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .travaux { grid-template-columns: repeat(auto-fit, minmax(min(8.9em, 100%), 1fr)); gap: 12px; }
+    .travaux li { display: flex; align-items: center; gap: 12px; text-align: left; }
+    .travaux img { width: 56px; margin: 0; }
   }
-  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; font-weight: 900;
-    text-wrap: balance; }
-  .partie p.intro { font-size: 19px; color: var(--doux); margin: 0 0 18px; text-wrap: pretty; }
-  /* Dans les sections, le repère reste en texte vert, sans pilule (la pilule est gardée pour le bandeau). */
-  .partie .pastille { background: none; padding: 0; }
-  ul.liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  ul.liste li { background: var(--blanc); border-radius: 18px; padding: 12px 16px; font-size: 17px; }
-  ul.liste li b { display: block; }
-  ul.liste li span { color: var(--doux); text-wrap: pretty; }
-  .ecrans { display: flex; gap: 16px; justify-content: center; }
-  .telephone { background: var(--nuit); padding: 10px; border-radius: 40px; box-shadow: 0 18px 40px rgba(23, 50, 77, .22);
-    width: min(260px, 46%); flex: none; }
-  .telephone img { border-radius: 30px; width: 100%; height: auto; }
-  .ecrans.un .telephone { width: min(290px, 80%); }
-  .ordinateur { width: min(560px, 100%); background: var(--nuit); padding: 10px 10px 18px; border-radius: 18px; box-shadow: 0 18px 40px rgba(23, 50, 77, .22); }
-  .ordinateur img { display: block; width: 100%; height: auto; border-radius: 10px; }
-  header.haut .bouton { padding: 9px 18px; }
-  @media (max-width: 760px) { header.haut .bouton { margin-left: auto; } }
-  .ecrans .telephone:nth-child(2) { margin-top: 48px; }
-  .vignette-dessin { border-radius: 24px; overflow: hidden; margin-bottom: 18px; }
-  .vignette-dessin img { width: 100%; height: 150px; object-fit: cover; border-radius: 24px;
-    outline: 1px solid rgba(0, 0, 0, .08); outline-offset: -1px; }
+  @media (max-width: 480px) {
+    .reste .lignes li { display: block; }
+    .ecrans { gap: 12px; } .ecrans .telephone { padding: 5px; border-radius: 24px; } .ecrans .telephone img { border-radius: 19px; }
+  }
 
-  /* Encadrés */
-  .encadre { background: var(--blanc); border-radius: 28px; padding: 32px; box-shadow: var(--ombre-carte); margin: 72px 0; }
-  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; margin-top: 18px; }
-  .case { background: var(--ciel); border-radius: 20px; padding: 18px; }
-  .case b { display: block; margin-bottom: 4px; }
-  .case span { color: var(--doux); font-size: 16px; }
-  .case .bientot { background: var(--violet-doux); color: var(--violet); font-weight: 800; font-size: 13px; padding: 2px 10px;
-    border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-  .avertissement { border-left: 6px solid var(--vert); }
+  /* La fin de page, la nuit */
+  .paysage.nuit { background: #061522; color: #FFF; }
+  .paysage.nuit::after { display: none; }
+  .paysage.nuit .page { padding-bottom: clamp(300px, 26vw, 420px); }
 
-  /* Étapes de démarrage */
-  ol.etapes { counter-reset: n; list-style: none; padding: 0; margin: 18px 0 0; display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  ol.etapes li { counter-increment: n; background: var(--ciel); border-radius: 20px; padding: 18px 18px 18px 64px;
-    position: relative; }
-  ol.etapes li::before { content: counter(n); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px;
-    border-radius: 50%; background: var(--vert-fonce); color: var(--blanc); font-weight: 900; display: grid;
-    place-items: center; }
-
-  footer { border-top: 1px solid var(--trait); margin-top: 80px; padding: 32px 0 48px; color: var(--doux);
-    font-size: 15px; }
-  footer h3 { color: var(--nuit); font-size: 18px; margin: 0 0 8px; }
-  footer .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-  footer p { margin: 0 0 6px; }
+  footer { background: var(--carte); padding: 44px 0 52px; color: var(--doux); font-size: 16px; }
+  footer h3 { color: var(--encre); font-size: 18px; margin: 0 0 8px; }
+  footer .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+  footer p { margin: 0 0 8px; }
+  footer p > a[href="aide/"] { display: inline-block; padding: 10px 0; }
   :focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
-  .bouton:focus-visible { outline-color: var(--nuit); }
+  .bouton:focus-visible { outline-color: var(--encre); }
+  .nuit .bouton:focus-visible { outline-color: #FFF; }
   main:focus { outline: none; }
-  .evitement { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--blanc); color: var(--nuit);
-    padding: 10px 16px; border-radius: 12px; font-weight: 800; }
+  .evitement { position: fixed; left: 12px; top: -140px; z-index: 100; background: var(--carte); color: var(--encre);
+    padding: 10px 16px; border-radius: 12px; font-weight: 700; }
   .evitement:focus { top: 12px; }
 </style>
 </head>
@@ -143,46 +184,62 @@
 
 <header class="haut">
   <div class="page">
-    <a class="marque" href="#"><img src="images/logo.png" alt="">Culticlair</a>
+    <a class="marque" href="#"><img src="app/icone.png" width="40" height="40" alt="">Culticlair</a>
     <nav class="menu" aria-label="Rubriques">
       <a href="#registre-2027">Registre 2027</a>
-      <a href="#aujourdhui">Aujourd'hui</a>
       <a href="#ferme">Ma ferme</a>
       <a href="#travaux">Travaux</a>
       <a href="#phyto">Phyto</a>
       <a href="#aides">Aides</a>
-      <a href="#ordinateur">Ordinateur</a>
+      <a href="aide/">Aide</a>
     </nav>
     <a class="bouton plein" href="app/">Se connecter</a>
   </div>
 </header>
 
-<main class="page" id="contenu" tabindex="-1">
+<main id="contenu" tabindex="-1">
 
-  <div class="bandeau">
-    <img src="images/entete-ferme.jpg" alt="Dessin d'une ferme : une grange rouge, deux serres, un tracteur et des champs">
-    <div class="texte">
-      <span class="pastille">À partir du 1er janvier 2027</span>
-      <h1>Ton registre phyto passe à l'électronique.</h1>
-      <p>Avec Culticlair, il se remplit quand tu notes un traitement, et tu vois ce qu'il manque. Tes parcelles, tes
-        travaux et les produits autorisés sont dans le même carnet.</p>
-      <div class="boutons">
-        <a class="bouton plein" href="#registre-2027">Voir le registre 2027</a>
-        <a class="bouton contour" href="#disponible">Quand pourrai-je l'avoir&nbsp;?</a>
-      </div>
+<div class="paysage">
+  <picture><source media="(max-width: 760px)" srcset="images/paysage-jour-mobile.jpg"><img src="images/paysage-jour.jpg" width="2000" height="857" alt=""></picture>
+  <div class="page"><div class="texte">
+    <h1>Ton registre phyto passe à l'électronique.</h1>
+    <p>Avec Culticlair, il se remplit quand tu notes un traitement. Tes parcelles, tes travaux et les produits autorisés
+      sont au même endroit, sur ton téléphone, ton ordinateur, ou les deux.</p>
+    <div class="boutons">
+      <a class="bouton plein" href="#registre-2027">Voir le registre 2027</a>
+      <a class="bouton clair" href="#disponible">Quand pourrai-je l'avoir&nbsp;?</a>
     </div>
-  </div>
+  </div></div>
+</div>
 
-  <section class="partie inverse" id="registre-2027">
-    <div>
-      <span class="pastille">Registre 2027</span>
-      <h2>Ce qui change, et ce que Culticlair fait pour toi.</h2>
-      <p class="intro">Ton registre doit pouvoir sortir dans un fichier qu'un ordinateur sait lire&nbsp;: CSV, JSON ou
-        XML. Un PDF seul ne suffit pas.</p>
-      <ul class="liste" role="list">
+<section class="choix" id="ordinateur"><div class="page">
+    <h2>Téléphone, ordinateur, ou les deux</h2>
+    <p class="intro">Tu gères ta ferme d'où tu veux. Tu peux commencer sur l'un et continuer sur l'autre, ou n'en
+      utiliser qu'un seul.</p>
+    <div class="duo">
+      <div class="ordinateur"><img src="images/ordi-aujourdhui.jpg" width="1600" height="1000" alt="Culticlair sur un ordinateur : l'écran Aujourd'hui, avec le bon créneau pour traiter, les lieux et les derniers travaux"></div>
+      <div class="telephone"><img src="images/aujourdhui.jpg" width="640" height="1386" alt="Le même écran Aujourd'hui sur un téléphone"></div>
+    </div>
+    <ul class="trois" role="list">
+      <li><b>Le téléphone seul</b><span>Pas de compte à ouvrir. Tout est gardé sur le téléphone, et ça marche sans
+        réseau.</span></li>
+      <li><b>L'ordinateur seul</b><span>Tu crées ta ferme dans le navigateur, avec ton adresse mail. Il faut du réseau
+        pour enregistrer.</span></li>
+      <li><b>Les deux</b><span>La même ferme partout. Ce que tu notes d'un côté arrive de l'autre. Elle est gardée sur
+        un serveur en Europe.</span></li>
+    </ul>
+  </div></section>
+
+<section class="registre" id="registre-2027"><div class="page">
+  <div>
+    <h2>Le registre phyto à partir de 2027</h2>
+    <p class="intro">Ton registre doit pouvoir sortir dans un fichier qu'un ordinateur sait lire&nbsp;: CSV, JSON ou XML. Un PDF seul ne suffit pas.</p>
+    <p class="source">Source&nbsp;: <a href="https://agriculture.gouv.fr/le-registre-dutilisation-des-produits-phytopharmaceutiques-au-format-electronique">ministère
+        de l'Agriculture, le registre au format électronique</a>, page lue le 26 décembre 2026.</p>
+  </div>
+  <ul class="lignes" role="list">
         <li><b>Noté une fois, rangé au bon endroit</b><span>Au champ, en serre, sur tes semences ou tes plants, ou au
-          semis de semences déjà traitées&nbsp;: les quatre cas de la notice du ministère.
-          Tes semences traitées se notent pour l'instant sur l'ordinateur.</span></li>
+          semis de semences déjà traitées&nbsp;: les quatre cas de la notice du ministère.</span></li>
         <li><b>Ce qu'il manque est écrit</b><span>Une dose, une heure, un numéro de lot&nbsp;: tu touches
           «&nbsp;Compléter&nbsp;» et tu l'ajoutes.</span></li>
         <li><b>Tes fichiers, quand tu veux</b><span>CSV et JSON pour l'ordinateur, PDF pour lire ou imprimer.</span></li>
@@ -190,213 +247,145 @@
           1er&nbsp;janvier 2027 et le 1er&nbsp;janvier 2030, tu peux le passer au format électronique jusqu'au 31 janvier de
           l'année suivante. Après, ce sera 30 jours.</span></li>
       </ul>
-      <p style="color:var(--doux);font-size:16px">Source&nbsp;: <a href="https://agriculture.gouv.fr/le-registre-dutilisation-des-produits-phytopharmaceutiques-au-format-electronique">ministère
-        de l'Agriculture, le registre au format électronique</a>, page lue le 26 décembre 2026.</p>
-    </div>
-    <div class="ecrans un">
-      <div class="ordinateur"><img src="images/registre-2027.jpg" width="1280" height="860" alt="Mon registre phyto dans Culticlair, pour une ferme d'exemple : le nombre de lignes, les quatre cas de la notice et les manques à compléter"></div>
-    </div>
-  </section>
+  <picture class="ecran"><source media="(max-width: 760px)" srcset="images/registre-manques-mobile.jpg" width="624" height="250"><img src="images/registre-manques.jpg" width="1250" height="250" alt="Mon registre phyto, pour une ferme d'exemple : trois traitements et quatre manques à compléter" loading="lazy"></picture>
+</div></section>
 
-  <div class="forts">
-    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg><b>Sans réseau</b>
-      <span>Tout est gardé sur le téléphone. Tu notes au fond du champ, même sans une barre.</span></div>
-    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><b>Noté en trois gestes</b>
-      <span>Le travail, le lieu, c'est fini. La date et l'heure se remplissent seules.</span></div>
-    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15z"/><path d="M5 19 13 11"/></svg><b>Les produits autorisés</b>
-      <span>Les données officielles E-Phy de l'Anses, mises à jour chaque semaine.</span></div>
-    <div class="fort"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><b>Registre prêt</b>
-      <span>Ton registre phyto se remplit tout seul quand tu notes un traitement.</span></div>
+<section class="jour" id="aujourdhui">
+  <div class="page">
+    <h2>Jusqu'à quelle heure tu peux traiter</h2>
+    <p>En ouvrant Culticlair, tu vois d'abord les heures bonnes pour traiter, à la position de ta ferme, et les créneaux des
+      jours qui viennent. Pour chacun de tes lieux, tu vois ce qui est interdit aujourd'hui, et jusqu'à quand.</p>
+    <p class="legende">Le paysage en haut de l'écran suit ce que tu cultives, et l'heure qu'il est chez toi.</p>
   </div>
+  <ul class="bande" role="list">
+    <li><img src="images/vigne-matin.jpg" width="720" height="540" alt="" loading="lazy"><p>Vigne, le matin</p></li>
+    <li><img src="images/maraichage-jour.jpg" width="720" height="540" alt="" loading="lazy"><p>Maraîchage, en journée</p></li>
+    <li><img src="images/grandes-cultures-soir.jpg" width="720" height="540" alt="" loading="lazy"><p>Grandes cultures, le soir</p></li>
+    <li><img src="images/verger-nuit.jpg" width="720" height="540" alt="" loading="lazy"><p>Verger, la nuit</p></li>
+  </ul>
+</section>
 
-  <section class="partie" id="aujourdhui">
-    <div>
-      <span class="pastille">Aujourd'hui</span>
-      <h2>Ta journée d'un coup d'œil.</h2>
-      <p class="intro">En ouvrant l'appli, tu vois ce qui compte aujourd'hui, et le gros bouton vert pour noter un
-        travail.</p>
-      <ul class="liste" role="list">
-        <li><b>La météo de ta ferme</b><span>À la position de ta ferme, avec les heures bonnes pour traiter et les
-          créneaux des jours qui viennent.</span></li>
-        <li><b>Premiers pas</b><span>Quatre choses à essayer pour bien démarrer : ajouter ton îlot, noter un travail,
-          chercher un produit, faire une sauvegarde.</span></li>
-      </ul>
-    </div>
-    <div class="ecrans un">
-      <div class="telephone"><img src="images/aujourdhui.jpg" alt="Écran Aujourd'hui de Culticlair : la liste Premiers pas et le bouton Noter un travail" loading="lazy"></div>
-    </div>
-  </section>
+<section class="terrain" id="ferme"><div class="page">
+  <div>
+    <h2>Ta ferme, parcelle par parcelle</h2>
+    <p class="intro">Tes îlots, tes parcelles, tes serres et leurs chapelles, en liste, en schéma ou sur la carte.</p>
+    <ul class="lignes" role="list">
+      <li><b>Sur la carte IGN</b><span>Photo aérienne et plan IGN, ta position, et les îlots PAC repris pour ne
+        pas tout redessiner.</span></li>
+      <li><b>Tracer et diviser</b><span>Dessine le contour d'un lieu au doigt ou à la souris, coupe une parcelle en deux quand
+        l'assolement change. L'historique est gardé.</span></li>
+      <li><b>La culture de chaque lieu</b><span>Un dessin par culture&nbsp;: blé, colza, vigne, maraîchage, verger…</span></li>
+    </ul>
+  </div>
+  <div class="ordinateur"><img src="images/ordi-ferme.jpg" width="1600" height="1000" alt="Ma ferme sur un ordinateur : six parcelles avec le dessin de leur culture, blé, vigne, pommier, tournesol, maïs, prairie" loading="lazy"></div>
+</div></section>
 
-  <section class="partie inverse" id="ferme">
-    <div>
-      <span class="pastille">Ma ferme</span>
-      <h2>Ta ferme, telle qu'elle est sur le terrain.</h2>
-      <p class="intro">Tes îlots, tes parcelles, tes serres et leurs chapelles, rangés comme chez toi.</p>
-      <ul class="liste" role="list">
-        <li><b>Sur la carte IGN</b><span>Photo aérienne et plan IGN, ta position, et les îlots PAC repris pour ne
-          pas tout redessiner.</span></li>
-        <li><b>Trois façons de voir</b><span>En liste, en schéma ou sur la carte.</span></li>
-        <li><b>Tracer et diviser</b><span>Dessine le contour d'un lieu au doigt, coupe une parcelle en deux quand
-          l'assolement change. L'historique est gardé.</span></li>
-        <li><b>La culture de chaque lieu</b><span>Avec un petit dessin pour reconnaître tes parcelles d'un coup
-          d'œil : blé, colza, vigne, maraîchage, verger…</span></li>
-      </ul>
-    </div>
-    <div class="ecrans un">
-      <div class="telephone"><img src="images/ma-ferme.jpg" alt="Écran Ma ferme : la liste des îlots et parcelles, avec les boutons Liste, Schéma et Carte" loading="lazy"></div>
-    </div>
-  </section>
+<section class="carnet" id="travaux"><div class="page">
+  <h2>Noter un travail</h2>
+  <p class="intro">Tu choisis le travail et le lieu, puis tu touches «&nbsp;Noter ce travail&nbsp;». La date et l'heure se remplissent seules.</p>
+  <ul class="travaux" role="list">
+      <li><img src="images/travail-traitement.jpg" width="240" height="240" alt="" loading="lazy">Traitement</li>
+      <li><img src="images/travail-semis.jpg" width="240" height="240" alt="" loading="lazy">Semis</li>
+      <li><img src="images/travail-fertilisation.jpg" width="240" height="240" alt="" loading="lazy">Fertilisation</li>
+      <li><img src="images/travail-irrigation.jpg" width="240" height="240" alt="" loading="lazy">Irrigation</li>
+      <li><img src="images/travail-travail-sol.jpg" width="240" height="240" alt="" loading="lazy">Travail du sol</li>
+      <li><img src="images/travail-recolte.jpg" width="240" height="240" alt="" loading="lazy">Récolte</li>
+      <li><img src="images/travail-observation.jpg" width="240" height="240" alt="" loading="lazy">Observation</li>
+      <li><img src="images/travail-autre.jpg" width="240" height="240" alt="" loading="lazy">Autre travail</li>
+  </ul>
+  <ul class="lignes suite" role="list">
+    <li><b>Sur le moment ou plus tard</b><span>«&nbsp;Je traite maintenant&nbsp;» prend l'heure qu'il est. Avec «&nbsp;Je note après
+      coup&nbsp;», tu remets la bonne date.</span></li>
+    <li><b>Sans réseau</b><span>L'appli marche au fond du champ, même sans une barre. Ton travail est gardé sur le téléphone.</span></li>
+    <li><b>Des photos avec le travail</b><span>Pour garder une trace de ce que tu as vu ou fait.</span></li>
+    <li><b>Une erreur&nbsp;?</b><span>Touche «&nbsp;Annuler&nbsp;» juste après.</span></li>
+  </ul>
+</div></section>
 
-  <section class="partie" id="travaux">
-    <div>
-      <div class="vignette-dessin"><img src="images/entete-travaux.jpg" alt="" loading="lazy"></div>
-      <span class="pastille">Travaux</span>
-      <h2>Noter un travail, sans y passer la soirée.</h2>
-      <p class="intro">Traitement, semis, fertilisation, observation… Tu choisis, tu touches le lieu, c'est
-        noté.</p>
-      <ul class="liste" role="list">
-        <li><b>« Je traite maintenant » ou « Je note après coup »</b><span>Le chrono tourne pendant que tu traites,
-          ou tu remets la bonne date.</span></li>
-        <li><b>Des photos avec le travail</b><span>Pour garder une trace de ce que tu as vu ou fait.</span></li>
-        <li><b>Rien n'est perdu</b><span>Un travail commencé est gardé en brouillon. Une erreur&nbsp;? « Annuler »
-          juste après.</span></li>
-      </ul>
-    </div>
-    <div class="ecrans un">
-      <div class="telephone"><img src="images/noter-travail.jpg" alt="Écran Noter un travail : Je traite maintenant, Je note après coup, et les types de travail" loading="lazy"></div>
-    </div>
-  </section>
+<section class="phyto" id="phyto"><div class="page">
+  <div>
+    <h2>Quel produit ai-je le droit d'utiliser&nbsp;?</h2>
+    <p class="intro">Tu choisis ta culture, puis ce que tu vois sur la parcelle. Culticlair te montre les produits autorisés, avec leur dose.</p>
+    <ul class="lignes" role="list">
+      <li><b>Chercher autrement</b><span>Directement par produit, par maladie ou par n°&nbsp;AMM.</span></li>
+      <li><b>Trier la liste</b><span>Bio, biocontrôle, délai avant récolte, zone non traitée.</span></li>
+      <li><b>La fiche du produit</b><span>Dose, délai avant récolte, ZNT, nombre d'applications, et le calcul de
+        la bouillie pour ta surface.</span></li>
+      <li><b>D'où viennent les données</b><span>De la base officielle E-Phy de l'Anses, mise à jour chaque semaine.</span></li>
+    </ul>
+  </div>
+  <div class="ecrans">
+    <div class="telephone"><img src="images/phyto-culture.jpg" width="640" height="1386" alt="Écran Phyto pour le blé : la liste des maladies avec le nombre de produits autorisés" loading="lazy"></div>
+    <div class="telephone"><img src="images/phyto-resultats.jpg" width="640" height="1386" alt="Écran des produits autorisés contre la rouille du blé, avec les filtres et les doses" loading="lazy"></div>
+  </div>
+</div></section>
 
-  <section class="partie inverse" id="phyto">
-    <div>
-      <div class="vignette-dessin"><img src="images/entete-phyto.jpg" alt="" loading="lazy"></div>
-      <span class="pastille">Phyto</span>
-      <h2>Quel produit ai-je le droit d'utiliser&nbsp;?</h2>
-      <p class="intro">Tu choisis ta culture, puis ce que tu vois sur la parcelle. Culticlair te montre les
-        produits autorisés, avec leur dose.</p>
-      <ul class="liste" role="list">
-        <li><b>Par culture et par problème</b><span>Ou en cherchant directement un produit, une maladie ou un
-          n° AMM.</span></li>
-        <li><b>Des filtres utiles</b><span>Bio, biocontrôle, délai avant récolte, zone non traitée.</span></li>
-        <li><b>La fiche du produit</b><span>Dose, délai avant récolte, ZNT, nombre d'applications, et le calcul de
-          la bouillie pour ta surface.</span></li>
-        <li><b>Noter un problème en photo</b><span>Trois photos guidées (la plante entière, de près, le dessous de la
-          feuille), gardées dans tes travaux.</span></li>
-      </ul>
-    </div>
-    <div class="ecrans">
-      <div class="telephone"><img src="images/phyto-culture.jpg" alt="Écran Phyto pour le blé : la liste des maladies avec le nombre de produits autorisés" loading="lazy"></div>
-      <div class="telephone"><img src="images/phyto-resultats.jpg" alt="Écran des produits autorisés contre la rouille du blé, avec filtres et doses" loading="lazy"></div>
-    </div>
-  </section>
+<section class="photo" id="photo"><div class="page">
+  <img class="extrait" src="images/probleme-photo.jpg" width="640" height="1386" alt="Écran Un problème en photo : la plante entière, avec les boutons Prendre une photo et Choisir une photo" loading="lazy">
+  <div>
+    <h2>Un problème en photo</h2>
+    <p>Une tache, un insecte&nbsp;? Culticlair te guide pour trois photos nettes&nbsp;: la plante entière, de près, le dessous de la
+      feuille. Une seule suffit.</p>
+    <p>Elles sont rangées avec une observation dans tes travaux, et tu pourras les montrer à ton conseiller. Elles sont gardées sur
+      ton téléphone, et sur le serveur de Culticlair si ta ferme est en ligne.</p>
+  </div>
+</div></section>
 
-  <section class="partie" id="photo">
-    <div>
-      <span class="pastille">Un problème en photo</span>
-      <h2>Une tache, un insecte&nbsp;? Prends-le en photo.</h2>
-      <p class="intro">L'appli te guide pour faire des photos nettes, puis les range avec une observation dans tes
-        travaux. Tu pourras les montrer à ton conseiller.</p>
-      <ul class="liste" role="list">
-        <li><b>Une seule photo suffit</b><span>Trois cases pour t'aider, aucune n'est obligatoire.</span></li>
-        <li><b>Rien n'est envoyé</b><span>Les photos restent sur ton téléphone, avec le travail.</span></li>
-      </ul>
-    </div>
-    <div class="ecrans un">
-      <div class="telephone"><img src="images/probleme-photo.jpg" alt="Écran Un problème en photo : la plante entière, de près, avec les boutons Prendre une photo" loading="lazy"></div>
-    </div>
-  </section>
-
-  <div class="encadre" id="aides">
+<section class="aides" id="aides"><div class="page">
+  <div>
     <h2>Mes aides et mes droits</h2>
-    <p class="intro" style="color:var(--doux);margin:0">Avec le numéro SIRET de ta ferme, Culticlair te montre les
-      aides qui peuvent te concerner, et ce à quoi tu as peut-être droit.</p>
-    <div class="grille">
-      <div class="case"><b>Tes droits possibles</b><span>Selon ta ferme&nbsp;: bio, jeune agriculteur, région… avec
-        la page officielle pour vérifier.</span></div>
-      <div class="case"><b>Les aides pour ta ferme</b><span>Les appels ouverts, avec leur date limite. Tu gardes
-        celles qui t'intéressent, tu ranges les autres.</span></div>
-      <div class="case"><b>Les dates qui approchent</b><span>Une carte sur Aujourd'hui quand une date limite arrive
-        pour une aide que tu as gardée.</span></div>
-    </div>
+    <p class="intro">Avec le numéro SIRET de ta ferme, Culticlair te montre les aides qui peuvent te concerner, et ce à
+      quoi tu as peut-être droit.</p>
   </div>
+  <ul class="lignes" role="list">
+    <li><b>Tes droits possibles</b><span>Selon ta ferme&nbsp;: bio, jeune agriculteur, région… avec
+      la page officielle pour vérifier.</span></li>
+    <li><b>Les aides pour ta ferme</b><span>Les appels ouverts, avec leur date limite. Tu gardes
+      celles qui t'intéressent, tu ranges les autres.</span></li>
+    <li><b>Les dates qui approchent</b><span>Une carte sur Aujourd'hui quand une date limite arrive
+      pour une aide que tu as gardée.</span></li>
+  </ul>
+</div></section>
 
-  <section class="partie inverse" id="plus">
-    <div>
-      <span class="pastille">Registre et sauvegarde</span>
-      <h2>Le jour du contrôle, tout est prêt.</h2>
-      <p class="intro">Tout ce que tu notes se retrouve au bon endroit, et tes données restent à toi.</p>
-      <ul class="liste" role="list">
-        <li><b>Mon registre phyto</b><span>Rempli à partir de tes traitements. L'appli te dit ce qu'il manque.</span></li>
-        <li><b>Envoyer à mon conseiller</b><span>Il reçoit un fichier, sans avoir besoin de l'appli.</span></li>
-        <li><b>Sauvegarde</b><span>Une copie de ta ferme, pour ne rien perdre si tu changes de téléphone.</span></li>
-        <li><b>Tout exporter</b><span>Toutes tes données, pour changer d'appli quand tu veux.</span></li>
-      </ul>
-    </div>
-    <div class="ecrans un">
-      <div class="telephone"><img src="images/plus.jpg" alt="Écran Plus : Gérer ma ferme, Mon équipe, Mon registre phyto, Sauvegarde, Tout exporter" loading="lazy"></div>
-    </div>
-  </section>
+<section class="reste" id="plus"><div class="page">
+  <h2>Contrôle, sauvegarde, équipe</h2>
+  <ul class="lignes" role="list">
+    <li><b>Mon registre phyto</b><span>Rempli à partir de tes traitements, à sortir le jour d'un contrôle.</span></li>
+    <li><b>Envoyer à mon conseiller</b><span>Il reçoit un fichier, sans avoir besoin de Culticlair.</span></li>
+    <li><b>Sauvegarde</b><span>Une copie de ta ferme, pour ne rien perdre si tu changes de téléphone.</span></li>
+    <li><b>Tout exporter</b><span>Toutes tes données, pour changer d'appli quand tu veux.</span></li>
+    <li><b>Mon équipe</b><span>Invite un salarié avec un QR code et choisis ce qu'il peut faire.</span></li>
+    <li><b>Tes réglages de ferme</b><span>Ta fiche, tes unités, tes filières.</span></li>
+    <li><b>Lisible par tous</b><span>Texte agrandi jusqu'à 200&nbsp;%, mode sombre, compatible VoiceOver.</span></li>
+    <li><b>Une visite guidée</b><span>Le tour de Culticlair en quelques écrans, à revoir quand tu veux.</span></li>
+  </ul>
+</div></section>
 
-  <section class="partie" id="ordinateur">
-    <div>
-      <span class="pastille">Sur ton ordinateur aussi</span>
-      <h2>La même ferme, sur grand écran.</h2>
-      <p class="intro">Culticlair s'ouvre aussi dans un navigateur, sur ton ordinateur. Tu te connectes avec ton
-        adresse mail et tu retrouves la même ferme que sur ton téléphone.</p>
-      <ul class="liste" role="list">
-        <li><b>Tout comme dans l'appli</b><span>Aujourd'hui, Ma ferme, Travaux, Phyto, le registre et tes aides, avec
-          le menu à gauche.</span></li>
-        <li><b>Pratique au bureau</b><span>Sortir le registre, préparer une sauvegarde ou chercher un produit sur un
-          grand écran.</span></li>
-        <li><b>Ta ferme en ligne</b><span>Pour s'ouvrir sur l'ordinateur, la ferme est gardée sur un serveur en
-          Europe. Il faut du réseau pour enregistrer.</span></li>
-      </ul>
-      <div class="boutons"><a class="bouton plein" href="app/">Se connecter</a></div>
-    </div>
-    <div class="ecrans un">
-      <div class="ordinateur"><img src="images/site-aujourdhui.jpg" alt="Culticlair dans un navigateur : le menu à gauche, l'écran Aujourd'hui avec la météo et les Premiers pas, pour une ferme d'exemple" loading="lazy"></div>
-    </div>
-  </section>
+<div class="debut"><div class="page">
+  <h2>Pour démarrer</h2>
+  <p>Sur ordinateur, tu entres d'abord ton adresse mail. Sur téléphone, pas de compte à ouvrir. Tu donnes ensuite le nom de ta
+    ferme et sa position, tu dis ce que tu cultives (grandes cultures, vigne, maraîchage, arbo…), puis tu touches tes îlots sur la carte.</p>
+  <p>Culticlair te propose alors quatre premiers pas&nbsp;: ajouter ton îlot, noter un travail, chercher un produit, faire une
+    sauvegarde.</p>
+  <p><a class="lien" href="aide/">Une question&nbsp;? Ouvrir l'aide</a></p>
+</div></div>
 
-  <div class="encadre">
-    <h2>Aussi dans l'appli</h2>
-    <div class="grille">
-      <div class="case"><b>Une visite guidée</b><span>Le tour de l'appli en quelques écrans, à revoir quand tu
-        veux.</span></div>
-      <div class="case"><b>Lisible par tous</b><span>Texte agrandi jusqu'à 200 %, mode sombre,
-        compatible VoiceOver.</span></div>
-      <div class="case"><b>Tes réglages de ferme</b><span>Ta fiche, tes unités, tes filières.</span></div>
-      <div class="case"><b>Mon équipe</b><span>Invite un salarié avec un QR
-        code et choisis ce qu'il peut faire.</span></div>
-    </div>
-  </div>
-
-  <div class="encadre">
-    <h2>Démarrer en quatre étapes</h2>
-    <p class="intro" style="color:var(--doux);margin:0">Au premier lancement, l'appli te pose quelques questions
-      simples.</p>
-    <ol class="etapes" role="list">
-      <li><b>Bienvenue</b><br>Rien à créer, pas de compte à ouvrir.</li>
-      <li><b>Ta ferme</b><br>Son nom et sa position.</li>
-      <li><b>Ce que tu cultives</b><br>Grandes cultures, vigne, maraîchage, arbo…</li>
-      <li><b>Tes îlots</b><br>Touche-les sur la carte, c'est tout.</li>
-    </ol>
-    <div class="boutons" style="margin-top:18px"><a class="bouton contour" href="aide/">Une question&nbsp;? Ouvrir l'aide</a></div>
-  </div>
-
-  <div class="encadre avertissement" id="disponible">
+<section class="paysage nuit" id="disponible">
+  <img src="images/paysage-nuit.jpg" width="2000" height="857" alt="" loading="lazy">
+  <div class="page"><div class="texte">
     <h2>Où en est Culticlair&nbsp;?</h2>
-    <p>L'appli est en test sur iPhone. Elle arrivera bientôt sur l'App Store. Sur ton ordinateur, Culticlair
-      s'ouvre déjà dans le navigateur.</p>
-    <div class="boutons" style="margin-bottom:16px"><a class="bouton plein" href="app/">Se connecter</a></div>
-    <p style="color:var(--doux);margin-bottom:0">Culticlair est un outil d'information&nbsp;: il ne fournit pas de
-      conseil phytosanitaire, qui est une activité réglementée. Les informations sur les produits viennent des
-      données ouvertes E-Phy de l'Anses&nbsp;; l'étiquette du produit et la décision d'autorisation font foi.</p>
-  </div>
+    <p>Sur ordinateur, Culticlair s'ouvre déjà dans le navigateur. L'appli est en test sur iPhone&nbsp;: elle arrivera
+      bientôt sur l'App Store.</p>
+    <div class="boutons"><a class="bouton clair" href="app/">Se connecter</a></div>
+  </div></div>
+</section>
 
 </main>
 
 <footer>
+  <div class="page"><p class="avertissement">Culticlair est un outil d'information&nbsp;: il ne fournit pas de
+      conseil phytosanitaire, qui est une activité réglementée. Les informations sur les produits viennent des
+      données ouvertes E-Phy de l'Anses&nbsp;; l'étiquette du produit et la décision d'autorisation font foi.</p></div>
   <div class="page colonnes">
     <div>
       <h3>Culticlair</h3>
@@ -410,7 +399,7 @@
       <h3>Mentions légales</h3>
       <p>Éditeur&nbsp;: ALOHASH, SAS au capital de 200&nbsp;€, nom commercial TOA CORP.</p>
       <p>Siège&nbsp;: 587 La Petite Sigonnière, 85190 Maché, France. RCS La Roche-sur-Yon 938 522 596.</p>
-      <p>Directeur de la publication&nbsp;: Jean Perraudeau. Hébergement&nbsp;: GitHub Pages (GitHub, Inc.).</p>
+      <p>Hébergement&nbsp;: GitHub Pages (GitHub, Inc.).</p>
     </div>
   </div>
 </footer>
